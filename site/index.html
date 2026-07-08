@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CREATIVEFYLMS — A Vancouver Production Studio</title>
+  <meta name="description" content="CREATIVEFYLMS is a commercial film and photo studio in Vancouver, BC. Brand films, product films and social-first vertical cinema for INFINITI, YVR, HelloFresh, Keurig, COBS Bread and more.">
+  <meta property="og:title" content="CREATIVEFYLMS — Films that make you feel first.">
+  <meta property="og:description" content="Commercial production, Vancouver BC. Press play.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0b0a">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/main.css">
+  <noscript>
+    <style>
+      .leader, .bar, .cursor, .timeline { display: none !important; }
+      body[data-loading="true"] .hud, body[data-loading="true"] .timeline { opacity: 1; }
+      .hud { opacity: 1 !important; }
+      .hero__line i { transform: none !important; }
+      .hero__tag, .hero__meta, .hero__cue { opacity: 1 !important; }
+      .reel__viewport { position: relative; height: auto; overflow-x: auto; padding: 8vh 0; }
+      .reel__track { width: max-content; }
+      .process { height: auto; }
+      .process__pin { position: relative; height: auto; padding: 10vh 0; }
+      .takes { min-height: 0; }
+      .take { position: relative; opacity: 1; transform: none; margin-bottom: 8vh; }
+      .screen { display: none; }
+    </style>
+  </noscript>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-loading="true">
+
+  <a class="skip" href="#reel">Skip to the work</a>
+
+  <!-- ══ ACADEMY LEADER / PRELOADER ══ -->
+  <div class="leader" id="leader">
+    <div class="leader__sweep" aria-hidden="true"></div>
+    <div class="leader__cross leader__cross--h" aria-hidden="true"></div>
+    <div class="leader__cross leader__cross--v" aria-hidden="true"></div>
+    <div class="leader__ring" aria-hidden="true"></div>
+    <span class="leader__num" id="leaderNum" aria-hidden="true">4</span>
+    <p class="leader__brand mono">CREATIVEFYLMS&nbsp;&nbsp;PRESENTS</p>
+    <p class="leader__skip mono" aria-hidden="true">CLICK ANYWHERE TO SKIP</p>
+  </div>
+
+  <!-- letterbox bars -->
+  <div class="bar bar--top" aria-hidden="true"></div>
+  <div class="bar bar--bot" aria-hidden="true"></div>
+
+  <!-- film grain -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- custom cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+
+  <!-- ══ HUD ══ -->
+  <header class="hud">
+    <a class="hud__brand" href="#open">CREATIVE<em>FYLMS</em></a>
+    <p class="hud__tc mono" aria-hidden="true"><span class="hud__rec-dot"></span>TC&nbsp;<span id="tc">00:00:00:00</span></p>
+    <button class="hud__index mono" id="indexBtn">BOOK A CALL</button>
+  </header>
+
+  <!-- ══ CHAPTER INDEX (menu overlay) ══ -->
+  <nav class="chapters" id="chapterIndex" aria-label="Chapter index" hidden>
+    <video class="chapters__ghost" id="chapterGhost" muted playsinline loop aria-hidden="true"></video>
+    <ol class="chapters__list">
+      <li><a href="#open"         data-ghost="media/preview/free.mp4"><span class="mono">00</span>COLD OPEN</a></li>
+      <li><a href="#reel"         data-ghost="media/preview/infiniti.mp4"><span class="mono">01</span>THE REEL</a></li>
+      <li><a href="#capabilities" data-ghost="media/preview/lincoln.mp4"><span class="mono">02</span>CAPABILITIES</a></li>
+      <li><a href="#dailies"      data-ghost="media/preview/no-titles.mp4"><span class="mono">03</span>THE DAILIES</a></li>
+      <li><a href="#process"      data-ghost="media/preview/treatment.mp4"><span class="mono">04</span>THE PROCESS</a></li>
+      <li><a href="#results"      data-ghost="media/preview/hidden-city.mp4"><span class="mono">05</span>THE RECEIPTS</a></li>
+      <li><a href="#director"     data-ghost="media/preview/vonns.mp4"><span class="mono">06</span>THE DIRECTOR</a></li>
+      <li><a href="#clickbrand"><span class="mono">07</span>THE DISTRIBUTION</a></li>
+      <li><a href="#contact"      data-ghost="media/preview/yvr.mp4"><span class="mono">08</span>ROLL CREDITS</a></li>
+    </ol>
+    <p class="chapters__foot mono">CREATIVEFYLMS — VANCOUVER BC — <a href="mailto:info@creativefylms.ca">INFO@CREATIVEFYLMS.CA</a></p>
+  </nav>
+
+  <main>
+
+    <!-- ══ 00 · COLD OPEN ══ -->
+    <section class="hero" id="open" data-scene="COLD OPEN">
+      <div class="hero__wall" id="heroWall" aria-hidden="true">
+        <div class="hero__panel"><video src="media/preview/free.mp4"     poster="media/poster/free.jpg"     muted playsinline loop preload="auto"></video></div>
+        <div class="hero__panel"><video src="media/preview/infiniti.mp4" poster="media/poster/infiniti.jpg" muted playsinline loop preload="auto"></video></div>
+        <div class="hero__panel"><video src="media/preview/yvr.mp4"      poster="media/poster/yvr.jpg"      muted playsinline loop preload="auto"></video></div>
+        <div class="hero__panel"><video src="media/preview/hellofresh.mp4" poster="media/poster/hellofresh.jpg" muted playsinline loop preload="auto"></video></div>
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="hero__front">
+        <h1 class="hero__title"><span class="hero__line"><i>CREATIVE</i></span><span class="hero__line"><i>FYLMS</i></span></h1>
+        <p class="hero__tag serif">Films that make you feel first.</p>
+        <p class="hero__meta mono">COMMERCIAL PRODUCTION — VANCOUVER, BC — EST. BY CALVIN VILLAMONTE</p>
+      </div>
+      <p class="hero__cue mono" aria-hidden="true"><span class="hero__cue-line"></span>SCROLL TO ROLL</p>
+    </section>
+
+    <!-- ══ 01 · THE REEL — pinned horizontal filmstrip ══ -->
+    <section class="reel" id="reel" data-scene="SCENE 01 — THE REEL" aria-label="Featured work">
+      <div class="reel__viewport" id="reelViewport">
+        <div class="reel__track" id="reelTrack">
+
+          <header class="reel__slate">
+            <p class="mono reel__scene-no">SCENE&nbsp;01</p>
+            <h2 class="reel__h">THE<br>REEL</h2>
+            <p class="reel__sub serif">Eight films. No thumbnails —<br>everything here is already rolling.</p>
+            <p class="mono reel__hint">DRAG / SCROLL&nbsp;→</p>
+          </header>
+
+          <article class="film" data-slug="infiniti" data-client="INFINITI" data-title="Q60 RED SPORT" data-kind="AUTOMOTIVE" data-year="2025">
+            <button class="film__frame" type="button" data-open aria-label="Open INFINITI — Q60 Red Sport in the screening room">
+              <video src="media/preview/infiniti.mp4" poster="media/poster/infiniti.jpg" muted playsinline loop preload="metadata"></video>
+              <span class="film__tc mono" aria-hidden="true">CAM A · 00:00:04:12</span>
+            </button>
+            <div class="film__meta">
+              <span class="film__no mono">Nº 01</span>
+              <h3 class="film__client">INFINITI</h3>
+              <p class="film__title serif">Q60 Red Sport</p>
+              <p class="film__kind mono">AUTOMOTIVE — 2025</p>
+            </div>
+          </article>
+
+          <article class="film" data-slug="yvr" data-client="YVR AIRPORT" data-title="PROUDLY LOCAL" data-kind="CAMPAIGN" data-year="2025">
+            <button class="film__frame" type="button" data-open aria-label="Open YVR — Proudly Local in the screening room">
+              <video src="media/preview/yvr.mp4" poster="media/poster/yvr.jpg" muted playsinline loop preload="metadata"></video>
+              <span class="film__tc mono" aria-hidden="true">CAM A · 00:00:05:00</span>
+            </button>
+            <div class="film__meta">
+              <span class="film__no mono">Nº 02</span>
+              <h3 class="film__client">YVR AIRPORT</h3>
+              <p class="film__title serif">Proudly Local</p>
+              <p class="film__kind mono">CAMPAIGN — 2025</p>
+            </div>
+          </article>
+
+          <article class="film" data-slug="hellofresh" data-client="HELLOFRESH" data-title="HALLOUMI NIGHTS" data-kind="FOOD" data-year="2024">
+            <button class="film__frame" type="button" data-open aria-label="Open HelloFresh — Halloumi Nights in the screening room">
+              <video src="media/preview/hellofresh.mp4" poster="media/poster/hellofresh.jpg" muted playsinline loop preload="metadata"></video>
+              <span class="film__tc mono" aria-hidden="true">CAM B · 00:00:04:07</span>
+            </button>
+            <div class="film__meta">
+              <span class="film__no mono">Nº 03</span>
+              <h3 class="film__client">HELLOFRESH</h3>
+              <p class="film__title serif">Halloumi Nights</p>
+              <p class="film__kind mono">FOOD — 2024</p>
+            </div>
+          </article>
+
+          <article class="film" data-slug="lincoln" data-client="LINCOLN" data-title="QUIET FLIGHT" data-kind="AUTOMOTIVE" data-year="2025">
+            <button class="film__frame" type="button" data-open aria-label="Open Lincoln — Quiet Flight in the screening room">
+              <video src="media/preview/lincoln.mp4" poster="media/poster/lincoln.jpg" muted playsinline loop preload="metadata"></video>
+              <span class="film__tc mono" aria-hidden="true">CAM A · 00:00:03:16</span>
+            </button>
+            <div class="film__meta">
+              <span class="film__no mono">Nº 04</span>
+              <h3 class="film__client">LINCOLN</h3>
+              <p class="film__title serif">Quiet Flight</p>
+              <p class="film__kind mono">AUTOMOTIVE — 2025</p>
+            </div>
+          </article>
+
+          <article class="film film--wide" data-slug="ecoflow" data-client="ECOFLOW" data-title="OFF-GRID" data-kind="OUTDOOR / POWER" data-year="2025">
+            <button class="film__frame" type="button" data-open aria-label="Open EcoFlow — Off-Grid in the screening room">
+              <video src="media/preview/ecoflow.mp4" poster="media/poster/ecoflow.jpg" muted playsinline loop preload="metadata"></video>
+              <span class="film__tc mono" aria-hidden="true">WIDE · 00:00:04:00</span>
+            </button>
+            <div class="film__meta">
+              <span class="film__no mono">Nº 05</span>
+              <h3 class="film__client">ECOFLOW</h3>
+              <p class="film__title serif">Off-Grid</p>
+              <p class="film__kind mono">OUTDOOR / POWER — 2025</p>
+            </div>
+          </article>
+
+          <article class="film" data-slug="keurig" data-client="KEURIG" data-title="FIRST POUR" data-kind="PRODUCT" data-year="2024">
+            <button class="film__frame" type="button" data-open aria-label="Open Keurig — First Pour in the screening room">
+              <video src="media/preview/keurig.mp4" poster="media/poster/keurig.jpg" muted playsinline loop preload="metadata"></video>
+              <span class="film__tc mono" aria-hidden="true">CAM B · 00:00:04:03</span>
+            </button>
+            <div class="film__meta">
+              <span class="film__no mono">Nº 06</span>
+              <h3 class="film__client">KEURIG</h3>
+              <p class="film__title serif">First Pour</p>
+              <p class="film__kind mono">PRODUCT — 2024</p>
+            </div>
+          </article>
+
+          <article class="film" data-slug="cobs" data-client="COBS BREAD" data-title="FRESH DAILY" data-kind="FOOD &amp; BEVERAGE" data-year="2024">
+            <button class="film__frame" type="button" data-open aria-label="Open COBS Bread — Fresh Daily in the screening room">
+              <video src="media/preview/cobs.mp4" poster="media/poster/cobs.jpg" muted playsinline loop preload="metadata"></video>
+              <span class="film__tc mono" aria-hidden="true">CAM A · 00:00:03:11</span>
+            </button>
+            <div class="film__meta">
+              <span class="film__no mono">Nº 07</span>
+              <h3 class="film__client">COBS BREAD</h3>
+              <p class="film__title serif">Fresh Daily</p>
+              <p class="film__kind mono">FOOD &amp; BEVERAGE — 2024</p>
+            </div>
+          </article>
+
+          <article class="film" data-slug="not-milk" data-client="NOTMILK" data-title="NOT WHAT YOU THINK" data-kind="BEVERAGE" data-year="2024">
+            <button class="film__frame" type="button" data-open aria-label="Open NotMilk — Not What You Think in the screening room">
+              <video src="media/preview/not-milk.mp4" poster="media/poster/not-milk.jpg" muted playsinline loop preload="metadata"></video>
+              <span class="film__tc mono" aria-hidden="true">CAM B · 00:00:03:19</span>
+            </button>
+            <div class="film__meta">
+              <span class="film__no mono">Nº 08</span>
+              <h3 class="film__client">NOTMILK</h3>
+              <p class="film__title serif">Not What You Think</p>
+              <p class="film__kind mono">BEVERAGE — 2024</p>
+            </div>
+          </article>
+
+          <footer class="reel__outro">
+            <p class="serif">Fourteen more in the vault.</p>
+            <a class="reel__vault mono" href="#dailies">SEE THE DAILIES ↓</a>
+          </footer>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ THE CAST — real client logos, cut to daylight ══ -->
+    <section class="cast" id="cast" aria-label="Brands we have filmed for">
+      <p class="cast__slate mono" aria-hidden="true">EXT. DAYLIGHT — THE CAST</p>
+      <header class="cast__head">
+        <h2 class="cast__h">BIG BRANDS<br>TRUST US.</h2>
+        <p class="cast__sub serif">You should too.</p>
+      </header>
+      <ul class="cast__wall">
+        <li class="cast__item cast__item--tall">
+          <span class="cast__glyph"><img src="media/logos/whitespot.png" alt="" loading="lazy"></span>
+          <span class="cast__name mono">WHITE SPOT</span>
+        </li>
+        <li class="cast__item cast__item--tall">
+          <span class="cast__glyph"><img src="media/logos/browns.png" alt="" loading="lazy"></span>
+          <span class="cast__name mono">BROWNS SOCIALHOUSE</span>
+        </li>
+        <li class="cast__item">
+          <span class="cast__glyph"><img src="media/logos/expedia.svg" alt="" loading="lazy"></span>
+          <span class="cast__name mono">EXPEDIA</span>
+        </li>
+        <li class="cast__item cast__item--tall">
+          <span class="cast__glyph"><img src="media/logos/plaza.png" alt="" loading="lazy"></span>
+          <span class="cast__name mono">PLAZA PREMIUM LOUNGE</span>
+        </li>
+        <li class="cast__item cast__item--tall">
+          <span class="cast__glyph"><img src="media/logos/cobs.svg" alt="" loading="lazy"></span>
+          <span class="cast__name mono">COBS BREAD</span>
+        </li>
+        <li class="cast__item">
+          <span class="cast__glyph"><img src="media/logos/keurig.svg" alt="" loading="lazy"></span>
+          <span class="cast__name mono">KEURIG</span>
+        </li>
+        <li class="cast__item">
+          <span class="cast__glyph"><img src="media/logos/turo.svg" alt="" loading="lazy"></span>
+          <span class="cast__name mono">TURO</span>
+        </li>
+        <li class="cast__item">
+          <span class="cast__glyph"><img src="media/logos/infiniti.svg" alt="" loading="lazy"></span>
+          <span class="cast__name mono">INFINITI</span>
+        </li>
+        <li class="cast__item">
+          <span class="cast__glyph"><img src="media/logos/lincoln.svg" alt="" loading="lazy"></span>
+          <span class="cast__name mono">LINCOLN</span>
+        </li>
+        <li class="cast__item cast__item--tall">
+          <span class="cast__glyph"><img src="media/logos/ecoflow.png" alt="" loading="lazy"></span>
+          <span class="cast__name mono">ECOFLOW</span>
+        </li>
+        <li class="cast__item cast__item--tall">
+          <span class="cast__glyph"><img src="media/logos/hellofresh.svg" alt="" loading="lazy"></span>
+          <span class="cast__name mono">HELLOFRESH</span>
+        </li>
+        <li class="cast__item">
+          <span class="cast__glyph"><span class="cast__k2c" role="img" aria-label="Keys2Camp">KEYS<i>2</i>CAMP</span></span>
+          <span class="cast__name mono">KEYS2CAMP</span>
+        </li>
+      </ul>
+      <p class="cast__cta"><a href="#booking">YOUR BRAND HERE <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <!-- ══ 02 · CAPABILITIES ══ -->
+    <section class="caps" id="capabilities" data-scene="SCENE 02 — CAPABILITIES" aria-label="Services">
+      <header class="scene-head">
+        <p class="mono scene-head__no">SCENE&nbsp;02</p>
+        <h2 class="scene-head__h">CAPABILITIES</h2>
+        <p class="scene-head__sub serif">One crew. Every film a brand needs.</p>
+      </header>
+      <div class="caps__stage">
+        <ul class="caps__list">
+          <li class="caps__row" data-cap="commercial" tabindex="0">
+            <span class="caps__no mono">01</span>
+            <h3 class="caps__name">COMMERCIAL &amp; BRAND FILMS</h3>
+            <p class="caps__desc">Spots and stories built to convert — concept to delivery.</p>
+          </li>
+          <li class="caps__row" data-cap="food" tabindex="0">
+            <span class="caps__no mono">02</span>
+            <h3 class="caps__name">FOOD &amp; PRODUCT</h3>
+            <p class="caps__desc">Appetite on camera. Macro, motion and steam at 24 frames.</p>
+          </li>
+          <li class="caps__row" data-cap="social" tabindex="0">
+            <span class="caps__no mono">03</span>
+            <h3 class="caps__name">SOCIAL-FIRST VERTICAL</h3>
+            <p class="caps__desc">9:16 cinema, cut for the feed and the first half-second.</p>
+          </li>
+          <li class="caps__row" data-cap="corporate" tabindex="0">
+            <span class="caps__no mono">04</span>
+            <h3 class="caps__name">CORPORATE &amp; INDUSTRY</h3>
+            <p class="caps__desc">Real estate, medical, staff stories — credibility on screen.</p>
+          </li>
+          <li class="caps__row" data-cap="outdoor" tabindex="0">
+            <span class="caps__no mono">05</span>
+            <h3 class="caps__name">OUTDOOR &amp; OVERLAND</h3>
+            <p class="caps__desc">Where we started. Trail, weather, and gear that earns it.</p>
+          </li>
+        </ul>
+        <figure class="caps__monitor" aria-hidden="true">
+          <div class="caps__bg" id="capsBg">
+            <video data-cap="commercial" src="media/preview/lincoln.mp4"    muted playsinline loop preload="metadata"></video>
+            <video data-cap="food"       src="media/preview/hellofresh.mp4" muted playsinline loop preload="metadata"></video>
+            <video data-cap="social"     src="media/preview/keurig.mp4"     muted playsinline loop preload="metadata"></video>
+            <video data-cap="corporate"  src="media/preview/gvr.mp4"        muted playsinline loop preload="metadata"></video>
+            <video data-cap="outdoor"    src="media/preview/ecoflow.mp4"    muted playsinline loop preload="metadata"></video>
+          </div>
+          <figcaption class="mono"><span class="caps__monitor-dot"></span><span id="capsLabel">COMMERCIAL &amp; BRAND FILMS</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ══ 03 · THE DAILIES ══ -->
+    <section class="dailies" id="dailies" data-scene="SCENE 03 — THE DAILIES" aria-label="Behind the scenes and archive">
+      <header class="scene-head">
+        <p class="mono scene-head__no">SCENE&nbsp;03</p>
+        <h2 class="scene-head__h">THE DAILIES</h2>
+        <p class="scene-head__sub serif">The vault, uncut. Touch a frame to wake it.</p>
+      </header>
+
+      <figure class="dailies__pgm">
+        <video src="media/preview/opm.mp4" poster="media/poster/opm.jpg" muted playsinline loop preload="metadata"></video>
+        <figcaption class="mono"><span class="dailies__live"></span>PGM — ON SET — OPM STAFF DOC</figcaption>
+      </figure>
+
+      <ul class="sheet" id="contactSheet" aria-label="Archive contact sheet"><!-- tiles injected by JS --></ul>
+    </section>
+
+    <!-- ══ 04 · THE PROCESS ══ -->
+    <section class="process" id="process" data-scene="SCENE 04 — THE PROCESS" aria-label="Process">
+      <div class="process__pin" id="processPin">
+        <header class="scene-head scene-head--center">
+          <p class="mono scene-head__no">SCENE&nbsp;04</p>
+          <h2 class="scene-head__h">HOW A FILM GETS MADE</h2>
+        </header>
+        <div class="clap" aria-hidden="true">
+          <div class="clap__top" id="clapTop"></div>
+          <div class="clap__base"></div>
+        </div>
+        <ol class="takes" id="takes">
+          <li class="take is-active" data-take="1">
+            <p class="take__no mono">TAKE&nbsp;01</p>
+            <h3 class="take__name">LISTEN</h3>
+            <p class="take__desc">Strategy before storyboards. We learn the business, the audience, and the one thing the film must do.</p>
+          </li>
+          <li class="take" data-take="2">
+            <p class="take__no mono">TAKE&nbsp;02</p>
+            <h3 class="take__name">WRITE</h3>
+            <p class="take__desc">Treatment, boards, shot list. The film is finished on paper before a case is ever packed.</p>
+          </li>
+          <li class="take" data-take="3">
+            <p class="take__no mono">TAKE&nbsp;03</p>
+            <h3 class="take__name">SHOOT</h3>
+            <p class="take__desc">Small crew, cinema glass, real locations. Production days that start on time and end with the shot.</p>
+          </li>
+          <li class="take" data-take="4">
+            <p class="take__no mono">TAKE&nbsp;04</p>
+            <h3 class="take__name">CUT</h3>
+            <p class="take__desc">Edit, colour, sound, delivery — mastered for every platform it will live on.</p>
+          </li>
+        </ol>
+        <p class="process__ticks mono" aria-hidden="true"><span data-tick="1" class="is-on">01</span><span data-tick="2">02</span><span data-tick="3">03</span><span data-tick="4">04</span></p>
+      </div>
+    </section>
+
+    <!-- ══ 05 · THE RECEIPTS ══ -->
+    <section class="results" id="results" data-scene="SCENE 05 — THE RECEIPTS" aria-label="Client results">
+      <header class="scene-head">
+        <p class="mono scene-head__no">SCENE&nbsp;05</p>
+        <h2 class="scene-head__h">THE RECEIPTS</h2>
+        <p class="scene-head__sub serif">Feelings first — numbers close behind.</p>
+      </header>
+      <dl class="stats">
+        <div class="stat"><dt class="mono">BRANDS FILMED</dt><dd><span class="stat__n" data-count="20">0</span><span class="stat__suffix">+</span></dd></div>
+        <div class="stat"><dt class="mono">DELIVERABLES SHIPPED</dt><dd><span class="stat__n" data-count="150">0</span><span class="stat__suffix">+</span></dd></div>
+        <div class="stat"><dt class="mono">ORGANIC VIEWS</dt><dd><span class="stat__n" data-count="40">0</span><span class="stat__suffix">M+</span></dd></div>
+        <div class="stat"><dt class="mono">CLIENTS WHO RETURN</dt><dd><span class="stat__n" data-count="90">0</span><span class="stat__suffix">%</span></dd></div>
+      </dl>
+      <div class="testimony">
+        <p class="testimony__q serif">&ldquo;Don&rsquo;t take our word for it.&rdquo;</p>
+        <button class="testimony__play" type="button" data-open
+          data-slug="hidden-city" data-client="HIDDEN CITY" data-title="CLIENT TESTIMONIAL" data-kind="TESTIMONIAL" data-year="2024"
+          aria-label="Play the Hidden City client testimonial">
+          <span class="testimony__ring" aria-hidden="true"><video src="media/preview/hidden-city.mp4" poster="media/poster/hidden-city.jpg" muted playsinline loop preload="metadata"></video></span>
+          <span class="mono">ROLL THE TESTIMONIAL</span>
+        </button>
+      </div>
+      <!-- ⚠ Replace these with real client quotes before launch -->
+      <div class="quotes">
+        <figure class="quote">
+          <blockquote class="quote__text serif">&ldquo;Calvin delivered exactly what we asked for — and then went further. The spot ran on our channels for months and kept converting.&rdquo;</blockquote>
+          <figcaption class="quote__credit mono">— COBS BREAD · BRAND TEAM</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote class="quote__text serif">&ldquo;Concept to delivery in under two weeks. The attention to craft from a crew this lean simply shouldn&rsquo;t be possible.&rdquo;</blockquote>
+          <figcaption class="quote__credit mono">— HELLOFRESH CANADA · MARKETING</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ══ 06 · THE DIRECTOR ══ -->
+    <section class="director" id="director" data-scene="SCENE 06 — THE DIRECTOR" aria-label="About Calvin Villamonte">
+      <div class="director__copy">
+        <p class="mono scene-head__no">SCENE&nbsp;06</p>
+        <h2 class="director__h">DIRECTED BY<br><em class="serif">Calvin Villamonte</em></h2>
+        <p class="director__bio">Raised outdoors, cut for business. CREATIVEFYLMS exists to bridge the gap between your company and the people it serves — with films that earn the first half-second and reward the last.</p>
+        <p class="director__bio">One director, a small senior crew, and no hand-offs: the person who hears your brief is the person behind the lens and the one in the edit.</p>
+        <p class="mono director__loc">VANCOUVER, BC — SHOOTS EVERYWHERE</p>
+      </div>
+      <figure class="director__still">
+        <video src="media/preview/vonns.mp4" poster="media/poster/vonns.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video>
+        <figcaption class="mono">DIR — C. VILLAMONTE — ON LOCATION</figcaption>
+      </figure>
+    </section>
+
+    <!-- ══ 07 · THE DISTRIBUTION — CLICKBRAND ══ -->
+    <section class="cbrand" id="clickbrand" data-scene="SCENE 07 — THE DISTRIBUTION" aria-label="Clickbrand partnership">
+      <div class="cbrand__inner">
+        <header class="cbrand__top">
+          <p class="mono cbrand__scene">SCENE&nbsp;07 — THE DISTRIBUTION</p>
+          <p class="mono cbrand__with">THE MARKETING AGENCY WE WORK WITH</p>
+        </header>
+
+        <div class="cbrand__lockup" aria-label="CREATIVEFYLMS and Clickbrand">
+          <span class="cbrand__lockup-cf">CREATIVE<em>FYLMS</em></span>
+          <span class="cbrand__x" aria-hidden="true">×</span>
+          <img class="cbrand__logo" src="media/clickbrand-logo.png" alt="Clickbrand" loading="lazy">
+        </div>
+
+        <h2 class="cbrand__h">Making the film is one part.<br><em class="serif">Getting it seen is the other.</em></h2>
+
+        <ul class="cbrand__channels" aria-label="Where Clickbrand puts your films">
+          <li>
+            <p class="mono cbrand__ch-tag">META</p>
+            <p class="cbrand__ch-name">Instagram Ads</p>
+            <p class="cbrand__ch-desc">Your reels and stories, served to the audience most likely to buy.</p>
+          </li>
+          <li>
+            <p class="mono cbrand__ch-tag">META</p>
+            <p class="cbrand__ch-name">Facebook Ads</p>
+            <p class="cbrand__ch-desc">Your films in the feed your customers check every day.</p>
+          </li>
+          <li>
+            <p class="mono cbrand__ch-tag">GOOGLE</p>
+            <p class="cbrand__ch-name">Google Ads</p>
+            <p class="cbrand__ch-desc">In front of people already searching for what you sell.</p>
+          </li>
+        </ul>
+
+        <div class="cbrand__grid">
+          <div class="cbrand__copy">
+            <p class="cbrand__lede">Clickbrand is the marketing agency we work with to put our films to work.</p>
+            <ul class="cbrand__points">
+              <li>Clients kept asking who to trust with their ad spend. Clickbrand is our answer.</li>
+              <li>The same standard we hold on set — applied to paid media.</li>
+              <li>We make the content. They get it in front of the people who buy.</li>
+            </ul>
+          </div>
+          <aside class="cbrand__perk">
+            <span class="cbrand__mark-tile" aria-hidden="true"><img class="cbrand__mark" src="media/clickbrand-mark.png" alt="" loading="lazy"></span>
+            <p class="mono cbrand__perk-label">CREATIVEFYLMS CLIENT PERK</p>
+            <p class="cbrand__perk-h">Preferred pricing.</p>
+            <p class="cbrand__perk-sub">Exclusive rates on every Clickbrand service — just for our clients.</p>
+            <ol class="cbrand__perk-steps">
+              <li><span aria-hidden="true">1</span>Film with CREATIVEFYLMS</li>
+              <li><span aria-hidden="true">2</span>Tell Clickbrand we sent you</li>
+              <li><span aria-hidden="true">3</span>Get preferred rates on every service</li>
+            </ol>
+            <a class="cbrand__btn" href="https://click-brand.com" target="_blank" rel="noopener">EXPLORE CLICKBRAND&nbsp;↗</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 08 · BOOK A CALL ══ -->
+    <section class="cta-band" id="booking" data-scene="PRE-PRODUCTION" aria-label="Book a discovery call">
+      <p class="cta-band__pre mono"><span class="cta-band__rec" aria-hidden="true"></span>NOW CASTING — YOUR BRAND</p>
+      <h2 class="cta-band__h">YOUR FILM<br>STARTS HERE.</h2>
+      <a class="cta-band__btn" href="mailto:info@creativefylms.ca?subject=Discovery%20Call%20Request">BOOK A DISCOVERY CALL</a>
+      <p class="cta-band__sub serif">30 minutes. No obligation. We&rsquo;ll figure out if we&rsquo;re the right fit.</p>
+    </section>
+
+    <!-- ══ 09 · THE NETWORK ══ -->
+    <section class="allies" id="network" data-scene="THE NETWORK" aria-label="Creative partners">
+      <header class="allies__head">
+        <p class="mono allies__label">THE NETWORK</p>
+        <p class="allies__sub serif">Beyond the commercial slate.</p>
+      </header>
+      <div class="partners partners--solo">
+        <a class="partner" href="https://mapandsnapvisions.com/" target="_blank" rel="noopener" aria-label="Map and Snap Visions — visit site">
+          <p class="mono partner__label">ALSO BY CALVIN</p>
+          <h3 class="partner__name">MAP &amp; SNAP<br>VISIONS</h3>
+          <p class="partner__desc">Wedding and milestone photography &amp; film — the same cinematic eye, for the moments that matter most to you personally.</p>
+          <span class="mono partner__link">MAPANDSNAPVISIONS.COM ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ══ 10 · ROLL CREDITS ══ -->
+    <section class="credits" id="contact" data-scene="ROLL CREDITS" aria-label="Contact">
+      <div class="credits__roll" id="creditsRoll" aria-hidden="true">
+        <p><span class="mono">A FILM BY</span>YOUR BRAND</p>
+        <p><span class="mono">PRODUCED BY</span>CREATIVEFYLMS</p>
+        <p><span class="mono">STARRING</span>YOUR CUSTOMERS</p>
+        <p><span class="mono">DIRECTOR OF PHOTOGRAPHY</span>CALVIN VILLAMONTE</p>
+        <p><span class="mono">SHOT ON LOCATION IN</span>VANCOUVER, BC</p>
+        <p><span class="mono">RUNTIME</span>THE FIRST HALF-SECOND, EARNED</p>
+        <p><span class="mono">STATUS</span>NOW IN PRE-PRODUCTION</p>
+      </div>
+      <div class="credits__cta">
+        <p class="credits__ready serif">Ready when you are.</p>
+        <a class="credits__mail" href="mailto:info@creativefylms.ca" data-hover="cta">INFO@CREATIVEFYLMS.CA</a>
+        <div class="credits__links mono">
+          <a href="https://www.instagram.com/cal_creativefylms/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+          <a href="https://www.youtube.com/@Cal_Creativefylms" target="_blank" rel="noopener">YOUTUBE ↗</a>
+        </div>
+        <p class="credits__fine mono">© 2026 CREATIVEFYLMS · VANCOUVER BC · NO FRAME WASTED</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ TIMELINE NAV ══ -->
+  <nav class="timeline" id="timeline" aria-label="Film timeline navigation">
+    <p class="timeline__scene mono" id="tlScene" aria-hidden="true">COLD OPEN</p>
+    <div class="timeline__track" id="tlTrack">
+      <div class="timeline__progress" id="tlProgress" aria-hidden="true"></div>
+      <!-- chapter markers injected by JS -->
+    </div>
+    <p class="timeline__rt mono" aria-hidden="true">RT&nbsp;<span id="tlPct">000%</span></p>
+  </nav>
+
+  <!-- ══ SCREENING ROOM ══ -->
+  <div class="screen" id="screen" role="dialog" aria-modal="true" aria-label="Screening room" hidden>
+    <div class="screen__stage">
+      <video id="screenVideo" controls playsinline preload="none"></video>
+    </div>
+    <div class="screen__slate">
+      <p class="mono screen__no" id="screenNo">Nº 01</p>
+      <h3 class="screen__client" id="screenClient">—</h3>
+      <p class="serif screen__title" id="screenTitle">—</p>
+      <p class="mono screen__kind" id="screenKind">—</p>
+    </div>
+    <button class="screen__nav screen__nav--prev mono" id="screenPrev" type="button" aria-label="Previous film">← PREV</button>
+    <button class="screen__nav screen__nav--next mono" id="screenNext" type="button" aria-label="Next film">NEXT →</button>
+    <button class="screen__close mono" id="screenClose" type="button" aria-label="Close screening room">CUT ✕</button>
+  </div>
+
+</body>
+</html>

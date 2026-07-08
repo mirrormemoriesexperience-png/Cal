@@ -1,0 +1,14 @@
+# Raw source video files (too large for git — keep in local storage)
+/*.mp4
+/*.MP4
+/*.mov
+/*.MOV
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.swp
